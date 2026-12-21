@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primo-black: #111114;
+  --color-fiery-orange: #F27824;
+  --color-golden-yellow: #F2C735;
+  --color-salsa-red: #C8322B;
+  --color-neon-magenta: #E52C91;
+  --color-warm-cream: #F8EBD8;
+  --color-cilantro-green: #39834A;
+  --color-charcoal-grey: #383536;
+  --color-tortilla-cream: #FAF3E7;
+  --color-soft-ivory: #FFF9F0;
+
+  --font-display: "Anton", Impact, sans-serif;
+  --font-accent: "Bebas Neue", Impact, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-nav: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: #FAF3E7;
+    color: #111114;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF3E7;
+    color: #111114;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F27824;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+  letter-spacing: 0.04em;
+}
+
+.font-nav {
+  font-family: var(--font-nav);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Signature logo-inspired outer emblem ring */
+.primo-emblem-ring {
+  background: conic-gradient(
+    from 210deg,
+    #F27824 0deg,
+    #F2C735 95deg,
+    #E52C91 190deg,
+    #C8322B 275deg,
+    #F27824 360deg
+  );
+}
+
+/* Editorial hairline divider inspired by logo warmth */
+.primo-stripe {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    #C8322B 0%,
+    #F27824 32%,
+    #F2C735 64%,
+    #E52C91 88%,
+    #39834A 100%
+  );
+}
+
+/* Smooth animated nav underline */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: #F27824;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline.active::after {
+  transform: scaleX(1);
+}
+
+/* Subtle horizontal marquee for food-truck culture ribbon */
+@keyframes primo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-primo-marquee {
+  display: flex;
+  width: max-content;
+  animation: primo-marquee 32s linear infinite;
+}
+
+.animate-primo-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Button hover arrow glide */
+.cta-arrow {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Subtle image zoom inside clipped frame */
+.img-zoom {
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-primo-marquee {
+    animation: none;
+  }
+  .cta-arrow,
+  .img-zoom,
+  .nav-link-underline::after {
+    transition: none;
+  }
+}

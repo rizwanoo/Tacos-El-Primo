@@ -1,0 +1,23 @@
+{
+  "name": "Tacos El Primo",
+  "short_name": "El Primo",
+  "description": "100% Al Carbón — Authentic Mexican street-food truck (@tacoselprimo_01). Check Instagram Stories for live location.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111114",
+  "theme_color": "#111114",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

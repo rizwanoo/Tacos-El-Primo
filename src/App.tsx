@@ -70,14 +70,26 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Update SEO page title and meta description per route
+  // Update SEO page title, OpenGraph, Twitter Cards, and canonical URL per route
   useEffect(() => {
     const meta = PAGE_META[currentPage];
+    const originUrl = window.location.origin + window.location.pathname;
     document.title = meta.title;
-    const descTag = document.querySelector('meta[name="description"]');
-    if (descTag) {
-      descTag.setAttribute('content', meta.description);
-    }
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', meta.description);
+    setMeta('meta[property="og:title"]', meta.title);
+    setMeta('meta[property="og:description"]', meta.description);
+    setMeta('meta[property="og:url"]', originUrl);
+    setMeta('meta[name="twitter:title"]', meta.title);
+    setMeta('meta[name="twitter:description"]', meta.description);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', originUrl);
   }, [currentPage]);
 
   // GSAP entrance & scroll-triggered animations (respects prefers-reduced-motion)
